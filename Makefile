@@ -22,6 +22,9 @@ all: check-fmt lint test ## Run every commit gate
 prepare: ## Install the locked development environment, offline first
 	$(UV_GATE) prepare --python $(PYTHON_VERSION) --group dev
 
+# Serial: 148 tests, and the whole target takes 30 s in CI including the locked
+# install (jobs API, run 47034136507), so xdist's worker start-up would cost more
+# than it saves.
 test: prepare ## Run the unit tests, property tests and workflow contracts
 	$(UV_GATE) run --python $(PYTHON_VERSION) --group dev -- python -m pytest -q
 
