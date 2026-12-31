@@ -1,4 +1,4 @@
-.PHONY: help all prepare test lint ruff interrogate fmt check-fmt markdownlint matrix expected upstream
+.PHONY: help all prepare test lint ruff interrogate fmt check-fmt markdownlint matrix expected upstream yamllint actionlint
 
 # Every uv call goes through the vendored helper, which cleans the environment,
 # uses the global uv cache, runs offline first and goes online at most once. See
@@ -28,7 +28,7 @@ prepare: ## Install the locked development environment, offline first
 test: prepare ## Run the unit tests, property tests and workflow contracts
 	$(UV_GATE) run --python $(PYTHON_VERSION) --group dev -- python -m pytest -q
 
-lint: markdownlint ruff interrogate ## Lint Python and Markdown sources
+lint: markdownlint ruff interrogate yamllint actionlint ## Lint Python and Markdown sources
 
 # Interrogate scans each target recursively, subject to its default exclusions.
 INTERROGATE_VERSION ?= 1.7.0
@@ -81,3 +81,15 @@ upstream: ## Download and check upstream's archives and sidecars
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | \
 	awk 'BEGIN {FS=":"; printf "Available targets:\n"} {printf "  %-16s %s\n", $$1, $$2}'
+
+YAMLLINT ?= yamllint
+ACTIONLINT ?= actionlint
+
+# yamllint reads `.yamllint.yml`, which extends `.yamllint-estate.yml`, and
+# resolves that path against the working directory, so it runs from the root.
+yamllint: ## Lint every tracked YAML file strictly
+	git ls-files --cached -- '*.yml' '*.yaml' >/dev/null
+	git ls-files -z '*.yml' '*.yaml' | xargs -0 -r $(YAMLLINT) --strict --
+
+actionlint: ## Lint the GitHub Actions workflows, including their shell scripts
+	$(ACTIONLINT)

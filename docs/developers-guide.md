@@ -80,6 +80,11 @@ the `interrogate` docstring gate, which needs 100 per cent coverage of
 parallel, and read the whole output rather than the tail: a clean summary from
 one tool can sit above another tool's failure.
 
+`make lint` also runs `yamllint --strict` over every tracked YAML file and
+`actionlint` over the workflows. Put yamllint 1.38.0
+(`uv tool install 'yamllint==1.38.0'`), actionlint 1.7.12 and ShellCheck on
+`PATH`.
+
 `make fmt` fixes formatting and the lint findings that are auto-fixable.
 
 ## Adding or changing a target

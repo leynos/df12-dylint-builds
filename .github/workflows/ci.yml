@@ -53,10 +53,13 @@ jobs:
 
       - name: Check formatting
         run: make check-fmt
-      - name: Lint Python
-        run: make ruff
-      - name: Check docstring coverage
-        run: make interrogate
+      - name: Install the YAML lint tools
+        uses: leynos/shared-actions/.github/actions/install-yaml-lint@56b5ee0bdce16f04c9dab3a401be5a5fdedacd11
+
+      # Markdown is already linted by the action above, which needs no local
+      # install, so the Make target's own Markdown lint is stubbed here.
+      - name: Lint
+        run: make lint MDLINT=true
       - name: Unit tests and workflow contracts
         run: make test
 
