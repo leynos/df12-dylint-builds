@@ -571,7 +571,7 @@ def test_ci_runs_the_repository_gates(ci: dict[str, Any]) -> None:
     Mutation: replacing ``make test`` with ``pytest -q`` failed this contract.
     """
     commands = {command.strip() for _, command in run_commands(ci)}
-    assert {"make check-fmt", "make ruff", "make test"} <= commands
+    assert {"make check-fmt", "make lint MDLINT=true", "make test"} <= commands
 
 
 def test_ci_checks_upstream_parity_against_the_live_release(ci: dict[str, Any]) -> None:
