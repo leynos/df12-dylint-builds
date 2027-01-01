@@ -123,9 +123,13 @@ The two `ci.yml` jobs select their runner by expression rather than by a label:
 ```yaml
 runs-on: >-
   ${{ (github.event.pull_request.head.repo.fork
-  || github.event.pull_request.user.login == 'dependabot[bot]')
+  || github.event.pull_request.user.login == 'dependabot[bot]'
+  || vars.UBICLOUD_RUNNERS == 'off')
   && 'ubuntu-latest' || 'ubicloud-standard-2' }}
 ```
+
+Setting the repository variable `UBICLOUD_RUNNERS` to `off` sends both jobs to
+the hosted runner as well. Nothing changes while the variable is unset.
 
 | Event                               | Runner                |
 | :---------------------------------- | :-------------------- |
@@ -155,11 +159,11 @@ inside the expression. GitHub evaluates the broken value anyway and the job
 still lands on the right runner, so a green run is no evidence that it is
 written correctly; a contract reads the parsed document instead.
 
-The release workflow's placement is unchanged and is pinned by contract. Four
-tag lanes name a GitHub-hosted label outright, `build` takes its label from the
-matrix and `verify-upstream` from a `prepare` output, and both of those trace
-back to `dylint.toml`. Moving any of them is a placement decision and belongs
-in a change of its own.
+The release workflow's placement is unchanged. Four tag lanes name a
+GitHub-hosted label outright, `build` takes its label from the matrix and
+`verify-upstream` from a `prepare` output, and both of those trace back to
+`dylint.toml`. Moving any of them is a placement decision and belongs in a
+change of its own.
 
 ## The workflow contracts
 

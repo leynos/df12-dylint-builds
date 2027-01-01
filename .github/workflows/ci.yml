@@ -27,9 +27,12 @@ jobs:
     # Dependabot pull requests run on the hosted pool too (free on a public
     # repository). The author is tested, not the actor, which changes when
     # someone else pushes to the branch.
+    # Setting the repository variable UBICLOUD_RUNNERS to 'off' sends this
+    # job to the hosted arm too.
     runs-on: >-
       ${{ (github.event.pull_request.head.repo.fork
-      || github.event.pull_request.user.login == 'dependabot[bot]')
+      || github.event.pull_request.user.login == 'dependabot[bot]'
+      || vars.UBICLOUD_RUNNERS == 'off')
       && 'ubuntu-latest' || 'ubicloud-standard-2' }}
     timeout-minutes: 15
     steps:
@@ -67,9 +70,12 @@ jobs:
     name: Upstream sidecar and layout parity
     # As `checks`: a fork or a Dependabot pull request takes the hosted arm,
     # everything else takes the Ubicloud one.
+    # Setting the repository variable UBICLOUD_RUNNERS to 'off' sends this
+    # job to the hosted arm too.
     runs-on: >-
       ${{ (github.event.pull_request.head.repo.fork
-      || github.event.pull_request.user.login == 'dependabot[bot]')
+      || github.event.pull_request.user.login == 'dependabot[bot]'
+      || vars.UBICLOUD_RUNNERS == 'off')
       && 'ubuntu-latest' || 'ubicloud-standard-2' }}
     timeout-minutes: 20
     steps:
