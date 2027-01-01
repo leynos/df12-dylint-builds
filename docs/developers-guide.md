@@ -128,8 +128,8 @@ runs-on: >-
   && 'ubuntu-latest' || 'ubicloud-standard-2' }}
 ```
 
-Setting the repository variable `UBICLOUD_RUNNERS` to `off` sends both jobs to
-the hosted runner as well. Nothing changes while the variable is unset.
+The table shows the runners while the repository variable `UBICLOUD_RUNNERS` is
+unset. Setting it to `off` sends both jobs to `ubuntu-latest` for every event.
 
 | Event                               | Runner                |
 | :---------------------------------- | :-------------------- |
@@ -151,7 +151,8 @@ hosted pool.
 
 The last row is the one worth stating. A dispatch sets no `pull_request`
 context at all, so the field is absent rather than false; a missing property is
-falsy in a GitHub Actions expression, so it takes the Ubicloud arm.
+falsy in a GitHub Actions expression, so it takes the Ubicloud arm unless the
+variable is `off`.
 
 Keep the continuation at the opening line's indent. A more-indented
 continuation in a folded scalar keeps its line break, which puts a newline
