@@ -123,9 +123,13 @@ The two `ci.yml` jobs select their runner by expression rather than by a label:
 ```yaml
 runs-on: >-
   ${{ (github.event.pull_request.head.repo.fork
-  || github.event.pull_request.user.login == 'dependabot[bot]')
+  || github.event.pull_request.user.login == 'dependabot[bot]'
+  || vars.UBICLOUD_RUNNERS == 'off')
   && 'ubuntu-latest' || 'ubicloud-standard-2' }}
 ```
+
+The table shows the runners while the repository variable `UBICLOUD_RUNNERS` is
+unset. Setting it to `off` sends both jobs to `ubuntu-latest` for every event.
 
 | Event                               | Runner                |
 | :---------------------------------- | :-------------------- |
@@ -147,7 +151,8 @@ hosted pool.
 
 The last row is the one worth stating. A dispatch sets no `pull_request`
 context at all, so the field is absent rather than false; a missing property is
-falsy in a GitHub Actions expression, so it takes the Ubicloud arm.
+falsy in a GitHub Actions expression, so it takes the Ubicloud arm unless the
+variable is `off`.
 
 Keep the continuation at the opening line's indent. A more-indented
 continuation in a folded scalar keeps its line break, which puts a newline
@@ -155,11 +160,11 @@ inside the expression. GitHub evaluates the broken value anyway and the job
 still lands on the right runner, so a green run is no evidence that it is
 written correctly; a contract reads the parsed document instead.
 
-The release workflow's placement is unchanged and is pinned by contract. Four
-tag lanes name a GitHub-hosted label outright, `build` takes its label from the
-matrix and `verify-upstream` from a `prepare` output, and both of those trace
-back to `dylint.toml`. Moving any of them is a placement decision and belongs
-in a change of its own.
+The release workflow's placement is unchanged. Four tag lanes name a
+GitHub-hosted label outright, `build` takes its label from the matrix and
+`verify-upstream` from a `prepare` output, and both of those trace back to
+`dylint.toml`. Moving any of them is a placement decision and belongs in a
+change of its own.
 
 ## The workflow contracts
 
