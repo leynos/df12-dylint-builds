@@ -346,3 +346,10 @@ published.
 Never delete or re-push a tag whose release was published. Consumers pin the
 digests in its sidecars, and a published release is immutable by design; the
 draft of a failed run is the only thing that may be discarded.
+
+## Mutation testing
+
+`.github/workflows/mutation-testing.yml` runs mutmut daily over what changed,
+and over everything when started by hand, through the shared `shared-actions`
+workflow. It is informational: a surviving mutant points at a test gap and
+blocks nothing.

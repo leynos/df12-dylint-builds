@@ -31,3 +31,8 @@ convention = "numpy"
 testpaths = ["tests"]
 pythonpath = ["scripts"]
 addopts = "-p no:cacheprovider"
+
+[tool.mutmut]
+source_paths = ["scripts/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+do_not_mutate = ["scripts/uv_gate.py"]
